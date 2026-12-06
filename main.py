@@ -5,7 +5,8 @@ The image is a boarding house run by cron jobs. Every room carries
 an engine-final-v2 style name, yet the rent comes from a single
 main.py writing one sentence under three README badges. That gap
 between the sprawling house and the tiny paying tenant is the joke,
-and it is also an honest description of how this workspace lives.
+and it is also an honest description of how this workspace lives:
+many scheduled rooms, one small program paying for the sign outside.
 """
 
 import os
@@ -41,7 +42,12 @@ def check_gate(text: str) -> str:
 
 
 def output_path() -> Path:
-    """Resolve where entry.txt belongs for this run."""
+    """Resolve where entry.txt belongs for this run.
+
+    The harness reads /output/entry.txt; MAKEFUN_OUTPUT_DIR only lets a
+    local verifier rerun the same program into a scratch folder twice
+    and compare the bytes without touching the judged location.
+    """
     folder = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     return Path(folder) / "entry.txt"
 
